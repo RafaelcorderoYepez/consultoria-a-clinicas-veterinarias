@@ -98,7 +98,7 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
 
       <div className="surface-elegant mt-6 p-6 sm:p-8">
         <p className="mb-5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Paso {position + 1} de {visibleSteps.length} · {STEPS[step]}
+          Paso {position + 1} de {STEPS.length} · {STEPS[step]}
         </p>
 
         {step === 0 && (
