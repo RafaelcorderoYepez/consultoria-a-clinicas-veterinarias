@@ -53,9 +53,9 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-16">
+    <div className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-8">
       {/* Stepper */}
-      <div className="mb-4 flex items-center justify-between gap-2 overflow-x-auto text-sm">
+      <div className="mb-4 flex w-full items-center justify-between gap-1 text-sm sm:gap-2">
         {STEPS.map((label, i) => {
           const active = i === step;
           const enabled = visibleSteps.includes(i);
@@ -66,13 +66,26 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
               disabled={!enabled}
               onClick={() => enabled && setStep(i)}
               className={cn(
-                "flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 font-semibold transition",
-                active ? "bg-primary text-primary-foreground shadow-soft" : "bg-muted/70 text-muted-foreground",
+                "flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-1 py-1.5 transition sm:justify-start sm:px-2",
                 !enabled && "opacity-40",
               )}
             >
-              <span>{i + 1}</span>
-              <span className="hidden sm:inline">{label}</span>
+              <span
+                className={cn(
+                  "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition",
+                  active ? "bg-primary text-primary-foreground shadow-soft" : "bg-muted text-muted-foreground",
+                )}
+              >
+                {i + 1}
+              </span>
+              <span
+                className={cn(
+                  "hidden truncate sm:inline",
+                  active ? "font-semibold text-foreground" : "text-muted-foreground",
+                )}
+              >
+                {label}
+              </span>
             </button>
           );
         })}
@@ -83,7 +96,11 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
         <div className="h-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="surface-card mt-6 p-6 sm:p-8">
+      <div className="surface-elegant mt-6 p-6 sm:p-8">
+        <p className="mb-5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          Paso {position + 1} de {STEPS.length} · {STEPS[step]}
+        </p>
+
         {step === 0 && (
           <Section title="Contacto" desc="¿Con quién coordinamos el diagnóstico?">
             <Field label="Nombre del contacto">
@@ -243,15 +260,14 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
           </Section>
         )}
 
-        <p className="mt-8 flex items-start gap-2 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-          {LEGAL_TEXT}
-        </p>
-
-        <div className="mt-6 flex items-center justify-between gap-3">
-          <GhostButton onClick={() => go(-1)} disabled={position === 0}>
-            <ArrowLeft className="size-4" /> Atrás
-          </GhostButton>
+        <div className="mt-8 flex items-center justify-between gap-3">
+          {position > 0 ? (
+            <GhostButton onClick={() => go(-1)}>
+              <ArrowLeft className="size-4" /> Atrás
+            </GhostButton>
+          ) : (
+            <span />
+          )}
           {isLast ? (
             <PrimaryButton onClick={submit}>
               <Send className="size-4" /> Solicitar diagnóstico y propuesta
@@ -264,9 +280,15 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
         </div>
       </div>
 
+      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
+        <ShieldCheck className="size-3.5 shrink-0" />
+        {LEGAL_TEXT}
+      </p>
+
       {done && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4">
-          <div className="surface-card w-full max-w-md p-8 text-center">
+          <div className="surface-elegant w-full max-w-md p-8 text-center">
+
             <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-success/15 text-success">
               <CheckCircle2 className="size-8" />
             </div>
