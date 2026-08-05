@@ -50,21 +50,21 @@ function Index() {
             </span>
             <div className="min-w-0">
               <h1 className="truncate text-2xl sm:text-3xl">{isAdmin ? "Panel Consultor" : "Consultoría tecnológica"}</h1>
-              <p className="truncate text-sm text-slate-header-foreground/70">
+              <p className="truncate text-sm text-ink-foreground/70">
                 {isAdmin ? "Revisión de diagnósticos" : "Para Clínicas Veterinarias en Santiago"}
               </p>
             </div>
           </div>
           {view === "survey" ? (
             <GhostButton
-              className="border-slate-header-foreground/25 bg-transparent text-slate-header-foreground hover:bg-slate-header-foreground/10"
+              className="border-ink-foreground/25 bg-transparent text-ink-foreground hover:bg-ink-foreground/10"
               onClick={() => setView("admin")}
             >
               <ShieldCheck className="size-4" /> Admin
             </GhostButton>
           ) : (
             <GhostButton
-              className="border-slate-header-foreground/25 bg-transparent text-slate-header-foreground hover:bg-slate-header-foreground/10"
+              className="border-ink-foreground/25 bg-transparent text-ink-foreground hover:bg-ink-foreground/10"
               onClick={() => {
                 setView("survey");
                 setOpenId(null);
