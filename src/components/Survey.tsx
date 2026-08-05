@@ -292,7 +292,7 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
             <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-success/15 text-success">
               <CheckCircle2 className="size-8" />
             </div>
-            <h2 className="mt-4 text-2xl">Diagnóstico recibido</h2>
+            <h2 className="mt-4 font-display text-2xl font-semibold">Diagnóstico recibido</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Nuestro equipo consultor revisará su información y le enviará el diagnóstico junto a la propuesta comercial
               dentro de <strong className="text-foreground">48 horas hábiles</strong>.
@@ -311,7 +311,7 @@ function Section({ title, desc, children }: { title: string; desc: string; child
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl">{title}</h2>
+        <h2 className="font-display text-2xl font-semibold">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
       </div>
       {children}

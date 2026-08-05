@@ -41,30 +41,30 @@ function Index() {
   const isAdmin = view === "admin" && authed;
 
   return (
-    <main className="min-h-screen">
-      <header className="bg-slate-header text-slate-header-foreground">
+    <main className="surface-grid min-h-screen bg-background">
+      <header className="bg-ink text-ink-foreground">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-7 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-champagne text-champagne-foreground shadow-soft">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft">
               <Stethoscope className="size-5" />
             </span>
             <div className="min-w-0">
               <h1 className="truncate text-2xl sm:text-3xl">{isAdmin ? "Panel Consultor" : "Consultoría tecnológica"}</h1>
-              <p className="truncate text-sm text-slate-header-foreground/70">
+              <p className="truncate text-sm text-ink-foreground/70">
                 {isAdmin ? "Revisión de diagnósticos" : "Para Clínicas Veterinarias en Santiago"}
               </p>
             </div>
           </div>
           {view === "survey" ? (
             <GhostButton
-              className="border-slate-header-foreground/25 bg-transparent text-slate-header-foreground hover:bg-slate-header-foreground/10"
+              className="border-ink-foreground/25 bg-transparent text-ink-foreground hover:bg-ink-foreground/10"
               onClick={() => setView("admin")}
             >
               <ShieldCheck className="size-4" /> Admin
             </GhostButton>
           ) : (
             <GhostButton
-              className="border-slate-header-foreground/25 bg-transparent text-slate-header-foreground hover:bg-slate-header-foreground/10"
+              className="border-ink-foreground/25 bg-transparent text-ink-foreground hover:bg-ink-foreground/10"
               onClick={() => {
                 setView("survey");
                 setOpenId(null);
