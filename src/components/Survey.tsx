@@ -260,15 +260,14 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
           </Section>
         )}
 
-        <p className="mt-8 flex items-start gap-2 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-          {LEGAL_TEXT}
-        </p>
-
-        <div className="mt-6 flex items-center justify-between gap-3">
-          <GhostButton onClick={() => go(-1)} disabled={position === 0}>
-            <ArrowLeft className="size-4" /> Atrás
-          </GhostButton>
+        <div className="mt-8 flex items-center justify-between gap-3">
+          {position > 0 ? (
+            <GhostButton onClick={() => go(-1)}>
+              <ArrowLeft className="size-4" /> Atrás
+            </GhostButton>
+          ) : (
+            <span />
+          )}
           {isLast ? (
             <PrimaryButton onClick={submit}>
               <Send className="size-4" /> Solicitar diagnóstico y propuesta
@@ -281,9 +280,15 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
         </div>
       </div>
 
+      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
+        <ShieldCheck className="size-3.5 shrink-0" />
+        {LEGAL_TEXT}
+      </p>
+
       {done && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4">
-          <div className="surface-card w-full max-w-md p-8 text-center">
+          <div className="surface-elegant w-full max-w-md p-8 text-center">
+
             <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-success/15 text-success">
               <CheckCircle2 className="size-8" />
             </div>
