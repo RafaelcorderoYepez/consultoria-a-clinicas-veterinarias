@@ -1,4 +1,5 @@
 import type { Lead, SurveyData } from "./vet-types";
+import { OTHER_DEFAULT_PRICE, splitOthers } from "survey-kit/kit";
 
 export interface PriceLine {
   label: string;
@@ -38,24 +39,36 @@ type RawLine = Pick<PriceLine, "label" | "qty" | "unit">;
 
 function buildRawLines(d: SurveyData): RawLine[] {
   const lines: RawLine[] = [];
+  /** Cada "Otros" marcado es una línea aparte, con precio base editable por el consultor. */
+  const others = (cat: string, list: string[]) =>
+    splitOthers(list).others.forEach((t) =>
+      lines.push({ label: `Otros (${cat}): ${t || "sin especificar"}`, qty: 1, unit: OTHER_DEFAULT_PRICE }),
+    );
+  const spec = splitOthers(d.specialties).regular;
+  const addons = splitOthers(d.addons).regular;
+  const gateways = splitOthers(d.gateways).regular;
+  const ai = splitOthers(d.aiModules).regular;
+  const procs = splitOthers(d.processes).regular;
   if (d.wantsWebsite) {
     lines.push({
       label: "Sitio corporativo (core + Maps + WhatsApp + formulario + WCAG 2.1 AA)",
       qty: 1,
       unit: BASE_SITE,
     });
-    if (d.specialties.length)
-      lines.push({ label: "Landing por especialidad clínica", qty: d.specialties.length, unit: SPECIALTY_PAGE });
-    d.addons.forEach((a) => lines.push({ label: `Add-on: ${a}`, qty: 1, unit: ADDON_PRICE[a] ?? 500_000 }));
-    if (d.gateways.length)
-      lines.push({ label: `Integración pasarelas (${d.gateways.join(", ")})`, qty: d.gateways.length, unit: GATEWAY_PRICE });
-    d.aiModules.forEach((m) => lines.push({ label: `Módulo IA: ${m}`, qty: 1, unit: AI_PRICE[m] ?? 700_000 }));
+    if (spec.length) lines.push({ label: "Landing por especialidad clínica", qty: spec.length, unit: SPECIALTY_PAGE });
+    others("especialidad", d.specialties);
+    addons.forEach((a) => lines.push({ label: `Add-on: ${a}`, qty: 1, unit: ADDON_PRICE[a] ?? 500_000 }));
+    others("add-on", d.addons);
+    if (gateways.length)
+      lines.push({ label: `Integración pasarelas (${gateways.join(", ")})`, qty: gateways.length, unit: GATEWAY_PRICE });
+    others("pasarela de pago", d.gateways);
+    ai.forEach((m) => lines.push({ label: `Módulo IA: ${m}`, qty: 1, unit: AI_PRICE[m] ?? 700_000 }));
+    others("módulo IA", d.aiModules);
   }
   if (d.wantsAutomation) {
     lines.push({ label: "Diagnóstico de cuellos de botella y roadmap modular", qty: 1, unit: AUTOMATION_DIAGNOSIS });
-    d.processes.forEach((p) =>
-      lines.push({ label: `Automatización: ${p}`, qty: 1, unit: PROCESS_PRICE[p] ?? 600_000 }),
-    );
+    procs.forEach((p) => lines.push({ label: `Automatización: ${p}`, qty: 1, unit: PROCESS_PRICE[p] ?? 600_000 }));
+    others("automatización", d.processes);
   }
   return lines;
 }
