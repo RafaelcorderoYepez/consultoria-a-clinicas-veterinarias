@@ -13,7 +13,7 @@ import {
   emptySurvey,
   type SurveyData,
 } from "@/lib/vet-types";
-import { CheckCard, Field, GhostButton, PrimaryButton, SurveyStepper, TextInput, ToggleRow } from "./survey-kit";
+import { CheckCard, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
 import { cn } from "@/lib/utils";
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -53,6 +53,12 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-8">
+      <div className="pt-10 pb-8">
+        <SurveyHero
+          title="Diagnóstico tecnológico de su clínica"
+          subtitle={heroSubtitle(visibleSteps.length, "clínica veterinaria")}
+        />
+      </div>
       <SurveyStepper
         steps={STEPS}
         current={step}
