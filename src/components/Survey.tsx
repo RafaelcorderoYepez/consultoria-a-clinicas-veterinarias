@@ -13,7 +13,7 @@ import {
   emptySurvey,
   type SurveyData,
 } from "@/lib/vet-types";
-import { OptionPicker, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextArea, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
+import { OptionPicker, PALETTE_CUSTOM_LABEL, PALETTE_PRESETS, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextArea, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
 import { cn } from "@/lib/utils";
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -173,8 +173,8 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
                 ))}
               </div>
             </div>
-            <Field label="Preferencia de colores" hint="Sugerencia: Azul y Turquesa">
-              <TextInput value={data.colorPreference} onChange={(e) => set("colorPreference", e.target.value)} placeholder="Azul y Turquesa" />
+            <Field label="Preferencia de colores" hint="Elija una paleta o describa su propia combinación">
+              <OptionPicker options={PALETTE_PRESETS} value={data.colorPreference} onChange={(v) => set("colorPreference", v)} custom={PALETTE_CUSTOM_LABEL} />
             </Field>
           </Section>
         )}

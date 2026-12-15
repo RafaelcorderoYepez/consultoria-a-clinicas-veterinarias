@@ -1,4 +1,4 @@
-export type Tone = "tradicional" | "moderno" | "calido";
+export type Tone = "tradicional" | "moderno" | "tecnico" | "calido";
 
 export interface SurveyData {
   // Paso 1
@@ -63,7 +63,7 @@ export const emptySurvey: SurveyData = {
   domain: "",
   companyEmail: "",
   tone: "moderno",
-  colorPreference: "Azul y Turquesa",
+  colorPreference: "",
   specialties: [],
   addons: [],
   gateways: [],
@@ -112,7 +112,8 @@ export const PROCESSES = [
 export const TONES: { value: Tone; label: string }[] = [
   { value: "tradicional", label: "Tradicional / Formal" },
   { value: "moderno", label: "Moderno / Cercano" },
-  { value: "calido", label: "Cálido / Familiar" },
+  { value: "tecnico", label: "Técnico / Experto" },
+  { value: "calido", label: "Cálido / Consultivo" },
 ];
 
 export const LEGAL_TEXT =
