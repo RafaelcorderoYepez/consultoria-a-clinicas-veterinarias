@@ -13,7 +13,7 @@ import {
   emptySurvey,
   type SurveyData,
 } from "@/lib/vet-types";
-import { CheckCard, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
+import { OptionPicker, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
 import { cn } from "@/lib/utils";
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -107,11 +107,7 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
 
             <div className="space-y-2">
               <p className="text-sm font-semibold">Público objetivo <span className="font-normal text-muted-foreground">· recomendado para Santiago</span></p>
-              <div className="grid gap-2 sm:grid-cols-3">
-                {AUDIENCES.map((a) => (
-                  <CheckCard key={a} label={a} checked={data.audiences.includes(a)} onToggle={() => set("audiences", toggle(data.audiences, a))} />
-                ))}
-              </div>
+              <OptionPicker multiple cols={3} options={AUDIENCES} value={data.audiences} onChange={(v) => set("audiences", v)} />
             </div>
 
             <div className="space-y-2">
@@ -181,30 +177,20 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
 
         {step === 3 && (
           <Section title="Especialidades" desc="Seleccione las áreas clínicas que ofrece.">
-            <div className="grid gap-2 sm:grid-cols-2">
-              {SPECIALTIES.map((s) => (
-                <CheckCard key={s} label={s} checked={data.specialties.includes(s)} onToggle={() => set("specialties", toggle(data.specialties, s))} />
-              ))}
-            </div>
+            <OptionPicker multiple cols={2} options={SPECIALTIES} value={data.specialties} onChange={(v) => set("specialties", v)} />
           </Section>
         )}
 
         {step === 4 && (
           <Section title="Funcionalidades avanzadas" desc="Add-ons, pagos y módulos de inteligencia artificial.">
             <Group title="Add-ons recomendados">
-              {ADDONS.map((a) => (
-                <CheckCard key={a} label={a} checked={data.addons.includes(a)} onToggle={() => set("addons", toggle(data.addons, a))} />
-              ))}
+              <OptionPicker multiple cols={2} options={ADDONS} value={data.addons} onChange={(v) => set("addons", v)} />
             </Group>
             <Group title="Pasarelas de pago">
-              {GATEWAYS.map((g) => (
-                <CheckCard key={g} label={g} checked={data.gateways.includes(g)} onToggle={() => set("gateways", toggle(data.gateways, g))} />
-              ))}
+              <OptionPicker multiple cols={2} options={GATEWAYS} value={data.gateways} onChange={(v) => set("gateways", v)} />
             </Group>
             <Group title="Módulos de IA recomendados">
-              {AI_MODULES.map((m) => (
-                <CheckCard key={m} label={m} checked={data.aiModules.includes(m)} onToggle={() => set("aiModules", toggle(data.aiModules, m))} />
-              ))}
+              <OptionPicker multiple cols={2} options={AI_MODULES} value={data.aiModules} onChange={(v) => set("aiModules", v)} />
             </Group>
           </Section>
         )}
@@ -220,9 +206,7 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
             />
             {data.wantsAutomation && (
               <Group title="Procesos automatizables recomendados">
-                {PROCESSES.map((p) => (
-                  <CheckCard key={p} label={p} checked={data.processes.includes(p)} onToggle={() => set("processes", toggle(data.processes, p))} />
-                ))}
+                <OptionPicker multiple cols={2} options={PROCESSES} value={data.processes} onChange={(v) => set("processes", v)} />
               </Group>
             )}
           </Section>
@@ -291,7 +275,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   return (
     <div className="space-y-2">
       <p className="text-sm font-semibold">{title}</p>
-      <div className="grid gap-2 sm:grid-cols-2">{children}</div>
+      {children}
     </div>
   );
 }
