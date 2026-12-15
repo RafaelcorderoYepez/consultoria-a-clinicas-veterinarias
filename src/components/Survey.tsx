@@ -13,7 +13,7 @@ import {
   emptySurvey,
   type SurveyData,
 } from "@/lib/vet-types";
-import { OptionPicker, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
+import { OptionPicker, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextArea, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
 import { cn } from "@/lib/utils";
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -104,6 +104,10 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
                 </Field>
               </div>
             </div>
+
+            <Field label="Propuesta de valor / concepto">
+              <TextArea rows={3} value={data.valueProposition} onChange={(e) => set("valueProposition", e.target.value)} placeholder="Ej.: Medicina preventiva cercana, con foco en mascotas senior y urgencias 24/7" />
+            </Field>
 
             <div className="space-y-2">
               <p className="text-sm font-semibold">Público objetivo <span className="font-normal text-muted-foreground">· recomendado para Santiago</span></p>

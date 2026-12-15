@@ -18,6 +18,7 @@ export function websitePRD(lead: Lead): string {
 - **Dirección:** ${d.address || "—"} (Santiago de Chile)
 - **Teléfono:** ${d.businessPhone || "—"}
 - **Horario:** ${d.schedule || "—"}
+- **Propuesta de valor / concepto:** ${d.valueProposition || "—"}
 - **Contacto:** ${d.contactName || "—"} · ${d.contactEmail || "—"} · ${d.contactPhone || "—"}
 - **Público objetivo:**
 ${list(d.audiences)}

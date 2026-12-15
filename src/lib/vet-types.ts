@@ -11,6 +11,8 @@ export interface SurveyData {
   address: string;
   businessPhone: string;
   schedule: string;
+  /** Propuesta de valor / concepto del negocio (entra al PRD del sitio). */
+  valueProposition: string;
   audiences: string[];
   wantsWebsite: boolean;
   // Paso 3
@@ -54,6 +56,7 @@ export const emptySurvey: SurveyData = {
   address: "",
   businessPhone: "",
   schedule: "Lun a Vie 09:00–20:00 · Sáb 10:00–14:00",
+  valueProposition: "",
   audiences: [],
   wantsWebsite: true,
   hasDomain: false,
