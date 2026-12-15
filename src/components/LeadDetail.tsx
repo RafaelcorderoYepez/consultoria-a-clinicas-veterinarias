@@ -6,6 +6,7 @@ import { automationBlueprint, commercialProposal, websitePRD } from "@/lib/docs"
 import { Field, GhostButton, PrimaryButton, TextArea, TextInput } from "./ui-kit";
 import { cn } from "@/lib/utils";
 
+import { printProposal } from "@/lib/proposal-document";
 type TabKey = "prd" | "blueprint" | "proposal";
 
 const TABS: { key: TabKey; label: string }[] = [
@@ -53,16 +54,13 @@ export function LeadDetail({
   };
 
   const downloadPdf = () => {
-    const w = window.open("", "_blank", "width=900,height=1000");
-    if (!w) return;
-    w.document.write(
-      `<html><head><title>${TABS.find((t) => t.key === tab)?.label} — ${draft.data.businessName}</title>` +
-        `<style>body{font-family:Manrope,system-ui,sans-serif;padding:48px;line-height:1.6;color:#1c2b3a;white-space:pre-wrap;font-size:12px}</style>` +
-        `</head><body>${current.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c] as string)}</body></html>`,
-    );
-    w.document.close();
-    w.focus();
-    w.print();
+    const label = TABS.find((t) => t.key === tab)?.label ?? "Propuesta";
+    printProposal({
+      title: label,
+      markdown: current,
+      sector: "veterinarias",
+      clientName: draft.data.businessName,
+    });
   };
 
   const sendEmail = () => {
