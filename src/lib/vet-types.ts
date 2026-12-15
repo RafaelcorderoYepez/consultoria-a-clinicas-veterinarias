@@ -41,6 +41,8 @@ export interface Lead {
   notes: string;
   paymentTerms: string;
   discountPct: number;
+  /** Precio unitario fijado por el consultor, por ítem (clave = etiqueta del ítem). */
+  priceOverrides?: Record<string, number>;
 }
 
 export const emptySurvey: SurveyData = {

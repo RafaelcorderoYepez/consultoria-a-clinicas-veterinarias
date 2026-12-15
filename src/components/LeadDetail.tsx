@@ -38,7 +38,7 @@ export function LeadDetail({
   const current = docs[tab];
 
   const save = () => {
-    onUpdate({ diagnosis: draft.diagnosis, notes: draft.notes, paymentTerms: draft.paymentTerms, discountPct: draft.discountPct, status: "en_revision" });
+    onUpdate({ diagnosis: draft.diagnosis, notes: draft.notes, paymentTerms: draft.paymentTerms, discountPct: draft.discountPct, priceOverrides: draft.priceOverrides ?? {}, status: "en_revision" });
     setSaved(true);
     setTimeout(() => setSaved(false), 1800);
   };
@@ -112,7 +112,8 @@ export function LeadDetail({
                   <tr>
                     <th className="py-2 font-semibold">Ítem</th>
                     <th className="py-2 text-right font-semibold">Cant.</th>
-                    <th className="py-2 text-right font-semibold">Total</th>
+                    <th className="py-2 pl-3 text-right font-semibold">Valor unitario</th>
+                    <th className="py-2 pl-3 text-right font-semibold">Total</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -120,6 +121,42 @@ export function LeadDetail({
                     <tr key={l.label} className="border-t border-border">
                       <td className="py-2 pr-3">{l.label}</td>
                       <td className="px-3 py-2 text-right">{l.qty}</td>
+                      <td className="py-2 pl-3 text-right">
+                        <div className="flex items-center justify-end gap-1">
+                          {l.overridden && (
+                            <button
+                              type="button"
+                              title={`Restaurar precio calculado (${CLP(l.base)})`}
+                              aria-label="Restaurar precio calculado"
+                              className="text-xs text-primary underline"
+                              onClick={() => {
+                                const next = { ...(draft.priceOverrides ?? {}) };
+                                delete next[l.label];
+                                setDraft({ ...draft, priceOverrides: next });
+                              }}
+                            >
+                              restaurar
+                            </button>
+                          )}
+                          <TextInput
+                            type="number"
+                            min={0}
+                            step={1000}
+                            aria-label={`Valor unitario: ${l.label}`}
+                            className={cn("h-9 w-28 text-right", l.overridden && "border-primary")}
+                            value={l.unit}
+                            onChange={(e) =>
+                              setDraft({
+                                ...draft,
+                                priceOverrides: {
+                                  ...(draft.priceOverrides ?? {}),
+                                  [l.label]: Math.max(0, Number(e.target.value) || 0),
+                                },
+                              })
+                            }
+                          />
+                        </div>
+                      </td>
                       <td className="py-2 pl-3 text-right font-semibold whitespace-nowrap">{CLP(l.qty * l.unit)}</td>
                     </tr>
 

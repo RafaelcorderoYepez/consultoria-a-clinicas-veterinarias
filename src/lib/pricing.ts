@@ -4,6 +4,9 @@ export interface PriceLine {
   label: string;
   qty: number;
   unit: number;
+  /** Precio unitario calculado por el motor, antes de ajustes del consultor. */
+  base: number;
+  overridden: boolean;
 }
 
 export const CLP = (n: number) =>
@@ -31,8 +34,10 @@ const PROCESS_PRICE: Record<string, number> = {
 };
 const AUTOMATION_DIAGNOSIS = 480_000;
 
-export function buildPriceLines(d: SurveyData): PriceLine[] {
-  const lines: PriceLine[] = [];
+type RawLine = Pick<PriceLine, "label" | "qty" | "unit">;
+
+function buildRawLines(d: SurveyData): RawLine[] {
+  const lines: RawLine[] = [];
   if (d.wantsWebsite) {
     lines.push({
       label: "Sitio corporativo (core + Maps + WhatsApp + formulario + WCAG 2.1 AA)",
@@ -55,8 +60,17 @@ export function buildPriceLines(d: SurveyData): PriceLine[] {
   return lines;
 }
 
+/** Líneas del motor con los precios unitarios ajustados por el consultor aplicados. */
+export function buildPriceLines(d: SurveyData, overrides: Record<string, number> = {}): PriceLine[] {
+  return buildRawLines(d).map((l) => {
+    const o = overrides[l.label];
+    const has = typeof o === "number" && Number.isFinite(o) && o >= 0;
+    return { ...l, base: l.unit, unit: has ? Math.round(o) : l.unit, overridden: has && Math.round(o) !== l.unit };
+  });
+}
+
 export function priceTotals(lead: Lead) {
-  const lines = buildPriceLines(lead.data);
+  const lines = buildPriceLines(lead.data, lead.priceOverrides);
   const subtotal = lines.reduce((s, l) => s + l.qty * l.unit, 0);
   const discount = Math.round((subtotal * (lead.discountPct || 0)) / 100);
   const net = subtotal - discount;
