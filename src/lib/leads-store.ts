@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Lead, SurveyData } from "./vet-types";
 import { autoDiagnosis } from "./pricing";
+import { submitLead } from "@/lib/lead-sync";
 
 const KEY = "vetconsult.leads.v1";
 
@@ -53,6 +54,17 @@ export function useLeads() {
       discountPct: 0,
     };
     persist([lead, ...memory]);
+    submitLead({
+      sector: "veterinarias",
+      source: "consultoria-a-clinicas-veterinarias",
+      contact_name: data.contactName,
+      company_name: data.businessName,
+      email: data.contactEmail,
+      phone: data.contactPhone,
+      wants_website: data.wantsWebsite,
+      wants_automation: data.wantsAutomation,
+      answers: data,
+    });
     return lead;
   }, []);
 
