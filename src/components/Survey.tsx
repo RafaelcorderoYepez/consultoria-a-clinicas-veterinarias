@@ -13,7 +13,7 @@ import {
   emptySurvey,
   type SurveyData,
 } from "@/lib/vet-types";
-import { CheckCard, Field, GhostButton, PrimaryButton, TextInput, ToggleRow } from "./ui-kit";
+import { CheckCard, Field, GhostButton, PrimaryButton, SurveyStepper, TextInput, ToggleRow } from "./survey-kit";
 import { cn } from "@/lib/utils";
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -33,7 +33,6 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
   }, [data.wantsWebsite]);
 
   const position = Math.max(0, visibleSteps.indexOf(step));
-  const progress = ((position + 1) / visibleSteps.length) * 100;
   const isLast = position === visibleSteps.length - 1;
 
   const go = (dir: 1 | -1) => {
@@ -54,53 +53,16 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-8">
-      {/* Stepper */}
-      <div className="mb-4 flex w-full items-center justify-between gap-1 text-sm sm:gap-2">
-        {STEPS.map((label, i) => {
-          const active = i === step;
-          const enabled = visibleSteps.includes(i);
-          return (
-            <button
-              key={label}
-              type="button"
-              disabled={!enabled}
-              onClick={() => enabled && setStep(i)}
-              className={cn(
-                "flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-1 py-1.5 transition sm:justify-start sm:px-2",
-                !enabled && "opacity-40",
-              )}
-            >
-              <span
-                className={cn(
-                  "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition",
-                  active ? "bg-primary text-primary-foreground shadow-soft" : "bg-muted text-muted-foreground",
-                )}
-              >
-                {i + 1}
-              </span>
-              <span
-                className={cn(
-                  "hidden truncate sm:inline",
-                  active ? "font-semibold text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Progress */}
-      <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
-        <div className="h-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
-      </div>
+      <SurveyStepper
+        steps={STEPS}
+        current={step}
+        position={position}
+        total={visibleSteps.length}
+        enabled={STEPS.map((_, i) => visibleSteps.includes(i))}
+        onSelect={setStep}
+      />
 
       <div className="surface-elegant mt-6 p-6 sm:p-8">
-        <p className="mb-5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Paso {position + 1} de {STEPS.length} · {STEPS[step]}
-        </p>
-
         {step === 0 && (
           <Section title="Contacto" desc="¿Con quién coordinamos el diagnóstico?">
             <Field label="Nombre del contacto">

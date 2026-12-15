@@ -6,7 +6,7 @@ import { AdminLogin } from "@/components/AdminLogin";
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { LeadDetail } from "@/components/LeadDetail";
 import { useLeads } from "@/lib/leads-store";
-import { GhostButton } from "@/components/ui-kit";
+import { SurveyHeader, HeaderButton } from "@/components/survey-kit";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,39 +42,27 @@ function Index() {
 
   return (
     <main className="surface-grid min-h-screen bg-background">
-      <header className="bg-ink text-ink-foreground">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-7 sm:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft">
-              <Stethoscope className="size-5" />
-            </span>
-            <div className="min-w-0">
-              <h1 className="truncate text-2xl sm:text-3xl">{isAdmin ? "Panel Consultor" : "Consultoría tecnológica"}</h1>
-              <p className="truncate text-sm text-ink-foreground/70">
-                {isAdmin ? "Revisión de diagnósticos" : "Para Clínicas Veterinarias en Santiago"}
-              </p>
-            </div>
-          </div>
-          {view === "survey" ? (
-            <GhostButton
-              className="border-ink-foreground/25 bg-transparent text-ink-foreground hover:bg-ink-foreground/10"
-              onClick={() => setView("admin")}
-            >
+      <SurveyHeader
+        icon={<Stethoscope className="size-5" />}
+        title={isAdmin ? "Panel Consultor" : "Consultoría tecnológica"}
+        subtitle={isAdmin ? "Revisión de diagnósticos" : "Para Clínicas Veterinarias en Santiago"}
+        right={
+          view === "survey" ? (
+            <HeaderButton onClick={() => setView("admin")}>
               <ShieldCheck className="size-4" /> Admin
-            </GhostButton>
+            </HeaderButton>
           ) : (
-            <GhostButton
-              className="border-ink-foreground/25 bg-transparent text-ink-foreground hover:bg-ink-foreground/10"
+            <HeaderButton
               onClick={() => {
                 setView("survey");
                 setOpenId(null);
               }}
             >
               <ArrowLeft className="size-4" /> Volver al formulario
-            </GhostButton>
-          )}
-        </div>
-      </header>
+            </HeaderButton>
+          )
+        }
+      />
 
       <div className="pt-8">
         {view === "survey" && <Survey onSubmit={(d) => addLead(d)} />}
