@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Stethoscope, ArrowLeft, LogOut, ShieldCheck } from "lucide-react";
+import { Stethoscope, ArrowLeft, LogOut } from "lucide-react";
 import { Survey } from "@/components/Survey";
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { LeadDetail } from "@/components/LeadDetail";
@@ -47,11 +47,7 @@ function Index() {
         title={isAdmin ? "Panel Consultor" : "Consultoría tecnológica"}
         subtitle={isAdmin ? "Revisión de diagnósticos" : "Para Clínicas Veterinarias en Santiago"}
         right={
-          view === "survey" ? (
-            <HeaderButton onClick={() => setView("admin")}>
-              <ShieldCheck className="size-4" /> Admin
-            </HeaderButton>
-          ) : (
+          view === "survey" ? undefined : (
             <div className="flex gap-2">
               {isAdmin && (
                 <HeaderButton
