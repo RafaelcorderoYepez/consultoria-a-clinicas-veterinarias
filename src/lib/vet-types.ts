@@ -19,7 +19,7 @@ export interface SurveyData {
   hasDomain: boolean;
   domain: string;
   companyEmail: string;
-  tone: Tone;
+  tone: Tone | "";
   colorPreference: string;
   // Paso 4
   specialties: string[];
@@ -62,7 +62,7 @@ export const emptySurvey: SurveyData = {
   hasDomain: false,
   domain: "",
   companyEmail: "",
-  tone: "moderno",
+  tone: "",
   colorPreference: "",
   specialties: [],
   addons: [],

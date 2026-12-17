@@ -47,6 +47,18 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
         toast.error("Ingrese el nombre de la clínica.");
         return;
       }
+      if (step === 1 && data.audiences.length === 0) {
+        toast.error("Seleccione al menos un público objetivo.");
+        return;
+      }
+      if (step === 2 && !data.tone) {
+        toast.error("Seleccione el tono de marca.");
+        return;
+      }
+      if (step === 2 && !data.colorPreference.trim()) {
+        toast.error("Elija una paleta de colores o escriba su combinación.");
+        return;
+      }
       if (step === 2 && data.hasDomain && !data.domain.trim()) {
         toast.error("Indique el dominio actual.");
         return;
