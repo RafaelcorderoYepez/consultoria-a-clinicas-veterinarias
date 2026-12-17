@@ -47,6 +47,10 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
         toast.error("Ingrese el nombre de la clínica.");
         return;
       }
+      if (step === 2 && data.hasDomain && !data.domain.trim()) {
+        toast.error("Indique el dominio actual.");
+        return;
+      }
     }
     const next = visibleSteps[position + dir];
     if (next !== undefined) setStep(next);
