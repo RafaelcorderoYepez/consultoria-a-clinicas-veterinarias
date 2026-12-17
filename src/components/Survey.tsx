@@ -15,6 +15,8 @@ import {
 } from "@/lib/vet-types";
 import { OptionPicker, PALETTE_CUSTOM_LABEL, PALETTE_PRESETS, Field, GhostButton, PrimaryButton, SurveyHero, SurveyStepper, TextArea, TextInput, ToggleRow, heroSubtitle } from "./survey-kit";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -36,6 +38,16 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
   const isLast = position === visibleSteps.length - 1;
 
   const go = (dir: 1 | -1) => {
+    if (dir === 1) {
+      if (step === 0 && (!data.contactName.trim() || !/\S+@\S+\.\S+/.test(data.contactEmail))) {
+        toast.error("Complete el nombre y un email de contacto válido.");
+        return;
+      }
+      if (step === 1 && !data.businessName.trim()) {
+        toast.error("Ingrese el nombre de la clínica.");
+        return;
+      }
+    }
     const next = visibleSteps[position + dir];
     if (next !== undefined) setStep(next);
   };
@@ -53,20 +65,14 @@ export function Survey({ onSubmit }: { onSubmit: (d: SurveyData) => void }) {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-8">
+      <Toaster />
       <div className="pt-10 pb-8">
         <SurveyHero
           title="Diagnóstico tecnológico de su clínica"
           subtitle={heroSubtitle(visibleSteps.length, "clínica veterinaria")}
         />
       </div>
-      <SurveyStepper
-        steps={STEPS}
-        current={step}
-        position={position}
-        total={visibleSteps.length}
-        enabled={STEPS.map((_, i) => visibleSteps.includes(i))}
-        onSelect={setStep}
-      />
+      <SurveyStepper steps={visibleSteps.map((i) => STEPS[i] ?? "")} current={position} />
 
       <div className="surface-elegant mt-6 p-6 sm:p-8">
         {step === 0 && (
